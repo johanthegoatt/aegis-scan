@@ -1,0 +1,9 @@
+# Aegis Scan
+
+> A free, passive website security scanner at https://aegis.johanthegoat.xyz. Enter a domain and it checks HTTPS and the certificate, security headers, cookie flags, outdated jQuery, version leaks, mixed content, SPF and DMARC records, and security.txt, then explains each finding in plain English with a fix.
+
+- Only reads what a normal visitor's browser sees: the homepage, its response headers, the TLS certificate, public DNS TXT records and /.well-known/security.txt.
+- No account, no stored history. Results are cached for 10 minutes.
+- API: GET /api/scan?site=<domain>&group=connection|page|email|contact returns JSON with findings, passed checks and facts.
+
+Built by Johan: https://johanthegoat.xyz/

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aegis Scan: free website security check</title>
+<meta name="description" content="Check any website for common security problems in about a minute. HTTPS, certificates, security headers, cookies, outdated software and email spoofing, explained in plain English.">
+<link rel="canonical" href="https://aegis.johanthegoat.xyz/">
+<meta name="theme-color" content="#FAFAF9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F0F0E" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aegis Scan">
+<meta property="og:title" content="Aegis Scan: free website security check">
+<meta property="og:description" content="Find out if your website is secure. Clear findings, ranked by what matters.">
+<meta property="og:url" content="https://aegis.johanthegoat.xyz/">
+<meta property="og:image" content="https://aegis.johanthegoat.xyz/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Aegis Scan: free website security check">
+<meta name="twitter:description" content="Find out if your website is secure. Clear findings, ranked by what matters.">
+<meta name="twitter:image" content="https://aegis.johanthegoat.xyz/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&amp;family=Geist+Mono&amp;display=swap">
+<link rel="stylesheet" href="/styles.css">
+<script src="/theme.js"></script>
+<script src="/app.js" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Aegis Scan","url":"https://aegis.johanthegoat.xyz/","applicationCategory":"SecurityApplication","operatingSystem":"Any","description":"A free website security check: HTTPS, certificates, security headers, cookies, outdated software and email spoofing, explained in plain English.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Johan","url":"https://johanthegoat.xyz/"}}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="wrap">
+  <header class="site-header">
+    <a class="brand" href="/" data-home>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/></svg>
+      <span>Aegis</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#checks" data-home-link>Checks</a>
+      <a href="/#about" data-home-link>About</a>
+      <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch to dark theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </nav>
+  </header>
+</div>
+
+<main id="main" tabindex="-1">
+
+  <!-- Home -->
+  <div id="view-home">
+    <section class="wrap hero">
+      <h1>Know your website is secure.</h1>
+      <p class="lede">A calm, complete security check for your site. Clear findings, ranked by what matters.</p>
+      <form class="scan-form" id="scan-form" novalidate>
+        <label for="site" class="visually-hidden">Website address</label>
+        <div class="scan-field">
+          <input id="site" name="site" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="yourwebsite.com" aria-describedby="site-note site-error" required>
+          <button class="btn btn-primary" type="submit">Scan</button>
+        </div>
+        <p class="form-error" id="site-error" role="alert" hidden></p>
+        <p class="form-note" id="site-note">Free · Under a minute · Only scan sites you own or manage</p>
+      </form>
+    </section>
+
+    <section class="wrap example" aria-labelledby="example-title">
+      <div class="card">
+        <div class="card-score">
+          <span class="eyebrow" id="example-title">Example report</span>
+          <span class="big-number">68</span>
+          <span class="card-grade">Fair · 7 findings</span>
+        </div>
+        <ul class="card-list">
+          <li class="row"><span class="dot now"></span><span class="row-title">Certificate expires in 6 days</span><span class="row-meta">Fix now</span></li>
+          <li class="row"><span class="dot soon"></span><span class="row-title">No protection against injected scripts</span><span class="row-meta">Fix soon</span></li>
+          <li class="row"><span class="dot soon"></span><span class="row-title">Outdated code library in use</span><span class="row-meta">Fix soon</span></li>
+          <li class="row"><span class="dot"></span><span class="row-title">Email can be spoofed in your name</span><span class="row-meta">Later</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="checks">
+      <div class="wrap">
+        <h2>Everything that matters. Nothing that doesn't.</h2>
+        <div class="checks">
+          <div class="check-item"><h3>Connection</h3><p>HTTPS, the redirect from plain HTTP, the encryption version and how long your certificate has left.</p></div>
+          <div class="check-item"><h3>Security headers</h3><p>The browser instructions that block injected scripts, framing and downgrade attacks.</p></div>
+          <div class="check-item"><h3>Cookies and software</h3><p>Unprotected cookies, outdated jQuery, version leaks and insecure files on a secure page.</p></div>
+          <div class="check-item"><h3>Email and contact</h3><p>SPF and DMARC records that stop spoofing, and a published security contact.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap split">
+        <div>
+          <h2>Free. No account.</h2>
+          <p>Aegis Scan only looks at what any visitor's browser already sees: your homepage, its headers, its certificate and your public DNS records. It never logs in, submits forms or probes for hidden files.</p>
+        </div>
+        <a class="btn btn-primary" href="#main" id="about-cta">Scan your site</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- Scanning -->
+  <div id="view-scan" hidden>
+    <div class="narrow">
+      <div>
+        <p class="eyebrow" id="scan-site"></p>
+        <h1 class="view-title" id="scan-title" tabindex="-1">Scanning</h1>
+      </div>
+      <div>
+        <div class="progress" role="progressbar" aria-label="Scan progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        <p class="progress-label" id="progress-label" aria-hidden="true">0%</p>
+      </div>
+      <ul class="steps" id="steps">
+        <li class="step" data-group="connection"><span class="step-label">Connection and certificate</span><span class="step-note"></span><span class="step-status"></span></li>
+        <li class="step" data-group="page"><span class="step-label">Headers, cookies and software</span><span class="step-note"></span><span class="step-status"></span></li>
+        <li class="step" data-group="email"><span class="step-label">Email records</span><span class="step-note"></span><span class="step-status"></span></li>
+        <li class="step" data-group="contact"><span class="step-label">Security contact</span><span class="step-note"></span><span class="step-status"></span></li>
+      </ul>
+      <p class="visually-hidden" aria-live="polite" id="scan-live"></p>
+      <div><a class="btn" href="/" data-home>Cancel</a></div>
+    </div>
+  </div>
+
+  <!-- Results -->
+  <div id="view-results" hidden>
+    <div class="results">
+      <section class="summary" aria-labelledby="result-heading">
+        <div class="summary-main">
+          <span class="eyebrow" id="result-meta"></span>
+          <h1 class="score" id="result-heading" tabindex="-1"><span id="score"></span><span class="visually-hidden"> out of 100</span></h1>
+          <p class="summary-line" id="summary-line"></p>
+        </div>
+        <div class="actions">
+          <button class="btn" type="button" id="print-btn">Save as PDF</button>
+          <button class="btn btn-primary" type="button" id="rescan-btn">Scan again</button>
+        </div>
+      </section>
+
+      <div id="failures"></div>
+
+      <section aria-labelledby="findings-title">
+        <div class="findings-head">
+          <h2 id="findings-title">Findings</h2>
+          <div class="filters" role="group" aria-label="Filter findings" id="filters"></div>
+        </div>
+        <ul class="findings" id="findings"></ul>
+      </section>
+
+      <details class="passed" id="passed-block">
+        <summary><span id="passed-title">What passed</span></summary>
+        <ul id="passed"></ul>
+      </details>
+
+      <dl class="facts" id="facts"></dl>
+
+      <div class="split">
+        <p class="method-note">Score: 100, minus 20 for each "Fix now", 8 for each "Fix soon" and 3 for each "Later" finding. Results are cached for 10 minutes.</p>
+        <a class="btn" href="/" data-home>Scan another site</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Aegis Scan · Built by <a href="https://johanthegoat.xyz/">Johan</a></span>
+    <span>Passive checks only. Scan sites you own or manage.</span>
+  </div>
+</footer>
+
+<template id="tpl-finding">
+  <li class="finding">
+    <button class="finding-toggle" type="button" aria-expanded="false">
+      <span class="dot"></span>
+      <span class="row-title"></span>
+      <span class="row-meta"></span>
+      <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <div class="finding-body" hidden>
+      <p class="why"></p>
+      <p><strong>What to do. </strong><span class="fix"></span></p>
+      <details class="dev-details">
+        <summary>Details for your developer</summary>
+        <div class="code-wrap">
+          <pre class="code"></pre>
+          <button class="copy-btn" type="button">Copy</button>
+        </div>
+      </details>
+    </div>
+  </li>
+</template>
+</body>
+</html>
