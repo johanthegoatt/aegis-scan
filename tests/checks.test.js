@@ -96,6 +96,15 @@ test('page: missing Permissions-Policy is flagged, present one passes', () => {
   assert.ok(present.passed.includes('Permissions-Policy is set'));
 });
 
+test('page: a CSP that allows unsafe-inline is flagged, a clean one passes', () => {
+  const weak = analyzePage({ host: 'a.com', page: page({ ...secureHeaders, 'content-security-policy': "default-src 'self'; script-src 'self' 'unsafe-inline'" }) });
+  assert.equal(level(weak, 'csp-weak'), 'later');
+  assert.match(weak.findings.find((f) => f.id === 'csp-weak').why, /unsafe-inline/);
+  const clean = analyzePage({ host: 'a.com', page: page(secureHeaders) });
+  assert.equal(level(clean, 'csp-weak'), undefined);
+  assert.ok(clean.passed.includes('Content-Security-Policy is set'));
+});
+
 test('parseCookies captures the SameSite value', () => {
   assert.deepEqual(parseCookies('a=1; Secure; SameSite=None'),
     [{ name: 'a', secure: true, httpOnly: false, sameSite: true, sameSiteValue: 'none' }]);
