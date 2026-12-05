@@ -45,6 +45,7 @@ const secureHeaders = {
   'strict-transport-security': 'max-age=31536000; includeSubDomains',
   'x-content-type-options': 'nosniff',
   'referrer-policy': 'strict-origin-when-cross-origin',
+  'permissions-policy': 'camera=(), microphone=(), geolocation=()',
   server: 'nginx',
   'set-cookie': ['sid=1; Path=/; Secure; HttpOnly; SameSite=Lax'],
 };
@@ -58,7 +59,7 @@ test('page: well configured site has no findings', () => {
 
 test('page: bare site flags every header', () => {
   const r = analyzePage({ host: 'a.com', page: page({ server: 'Apache/2.4.41 (Ubuntu)', 'x-powered-by': 'PHP/7.4.3' }) });
-  assert.deepEqual(ids(r), ['csp', 'framing', 'hsts', 'nosniff', 'referrer', 'version-leak']);
+  assert.deepEqual(ids(r), ['csp', 'framing', 'hsts', 'nosniff', 'permissions-policy', 'referrer', 'version-leak']);
 });
 
 test('page: short HSTS is a "later" finding and HSTS is ignored on plain http', () => {
@@ -74,7 +75,30 @@ test('page: cookie flags', () => {
   assert.equal(level(r, 'cookies'), 'soon');
   assert.match(r.findings.find((f) => f.id === 'cookies').detail, /^session_id/);
   assert.equal(level(r, 'samesite'), 'later');
-  assert.deepEqual(parseCookies('a=1; HttpOnly'), [{ name: 'a', secure: false, httpOnly: true, sameSite: false }]);
+  assert.deepEqual(parseCookies('a=1; HttpOnly'),
+    [{ name: 'a', secure: false, httpOnly: true, sameSite: false, sameSiteValue: '' }]);
+});
+
+test('page: SameSite=None without Secure is an urgent cookie finding', () => {
+  const r = analyzePage({ host: 'a.com', page: page({ ...secureHeaders, 'set-cookie': ['sid=1; Path=/; HttpOnly; SameSite=None'] }) });
+  assert.equal(level(r, 'samesite-none'), 'now');
+  assert.match(r.findings.find((f) => f.id === 'samesite-none').detail, /^sid/);
+  // With Secure added, the finding goes away.
+  const ok = analyzePage({ host: 'a.com', page: page({ ...secureHeaders, 'set-cookie': ['sid=1; Path=/; Secure; HttpOnly; SameSite=None'] }) });
+  assert.equal(level(ok, 'samesite-none'), undefined);
+});
+
+test('page: missing Permissions-Policy is flagged, present one passes', () => {
+  const missing = analyzePage({ host: 'a.com', page: page({ ...secureHeaders, 'permissions-policy': undefined }) });
+  assert.equal(level(missing, 'permissions-policy'), 'later');
+  const present = analyzePage({ host: 'a.com', page: page(secureHeaders) });
+  assert.equal(level(present, 'permissions-policy'), undefined);
+  assert.ok(present.passed.includes('Permissions-Policy is set'));
+});
+
+test('parseCookies captures the SameSite value', () => {
+  assert.deepEqual(parseCookies('a=1; Secure; SameSite=None'),
+    [{ name: 'a', secure: true, httpOnly: false, sameSite: true, sameSiteValue: 'none' }]);
 });
 
 test('jQuery version detection across common URL shapes', () => {
