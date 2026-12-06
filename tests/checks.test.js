@@ -46,6 +46,7 @@ const secureHeaders = {
   'x-content-type-options': 'nosniff',
   'referrer-policy': 'strict-origin-when-cross-origin',
   'permissions-policy': 'camera=(), microphone=(), geolocation=()',
+  'cross-origin-opener-policy': 'same-origin',
   server: 'nginx',
   'set-cookie': ['sid=1; Path=/; Secure; HttpOnly; SameSite=Lax'],
 };
@@ -59,7 +60,7 @@ test('page: well configured site has no findings', () => {
 
 test('page: bare site flags every header', () => {
   const r = analyzePage({ host: 'a.com', page: page({ server: 'Apache/2.4.41 (Ubuntu)', 'x-powered-by': 'PHP/7.4.3' }) });
-  assert.deepEqual(ids(r), ['csp', 'framing', 'hsts', 'nosniff', 'permissions-policy', 'referrer', 'version-leak']);
+  assert.deepEqual(ids(r), ['coop', 'csp', 'framing', 'hsts', 'nosniff', 'permissions-policy', 'referrer', 'version-leak']);
 });
 
 test('page: short HSTS is a "later" finding and HSTS is ignored on plain http', () => {
@@ -163,4 +164,13 @@ test('connection: a timed-out plain HTTP request is neither a pass nor a finding
   assert.ok(!timeout.passed.some((p) => /not served/.test(p)));
   const refused = analyzeConnection({ host: 'a.com', tlsInfo: goodTls, httpError: { code: 'ECONNREFUSED' }, now: NOW });
   assert.ok(refused.passed.some((p) => /not served/.test(p)));
+});
+
+test('page: missing Cross-Origin-Opener-Policy is a "later" finding', () => {
+  const r = analyzePage({ host: 'a.com', page: page({ ...secureHeaders, 'cross-origin-opener-policy': undefined }) });
+  assert.equal(level(r, 'coop'), 'later');
+  // With COOP set, the finding goes away and it is listed as passed.
+  const ok = analyzePage({ host: 'a.com', page: page(secureHeaders) });
+  assert.equal(level(ok, 'coop'), undefined);
+  assert.ok(ok.passed.some((p) => /isolated/i.test(p)));
 });
