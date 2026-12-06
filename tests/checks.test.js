@@ -41,7 +41,7 @@ test('connection: expiry thresholds, untrusted cert, old TLS, missing redirect',
 });
 
 const secureHeaders = {
-  'content-security-policy': "default-src 'self'; frame-ancestors 'none'",
+  'content-security-policy': "default-src 'self'; base-uri 'self'; frame-ancestors 'none'",
   'strict-transport-security': 'max-age=31536000; includeSubDomains',
   'x-content-type-options': 'nosniff',
   'referrer-policy': 'strict-origin-when-cross-origin',
@@ -173,4 +173,13 @@ test('page: missing Cross-Origin-Opener-Policy is a "later" finding', () => {
   const ok = analyzePage({ host: 'a.com', page: page(secureHeaders) });
   assert.equal(level(ok, 'coop'), undefined);
   assert.ok(ok.passed.some((p) => /isolated/i.test(p)));
+});
+
+test('page: a script-controlling CSP without base-uri is flagged', () => {
+  const r = analyzePage({ host: 'a.com', page: page({ ...secureHeaders, 'content-security-policy': "default-src 'self'; frame-ancestors 'none'" }) });
+  assert.equal(level(r, 'csp-hardening'), 'later');
+  assert.match(r.findings.find((f) => f.id === 'csp-hardening').why, /base-uri/);
+  // A policy that only restricts framing does not control scripts, so no gap note.
+  const framingOnly = analyzePage({ host: 'a.com', page: page({ ...secureHeaders, 'content-security-policy': "frame-ancestors 'none'" }) });
+  assert.equal(level(framingOnly, 'csp-hardening'), undefined);
 });
