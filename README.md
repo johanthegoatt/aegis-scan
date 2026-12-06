@@ -5,7 +5,7 @@ A free, passive website security scanner. Live at https://aegis.johanthegoat.xyz
 Enter a domain and it checks:
 
 - **Connection**: TLS version, certificate trust and expiry, and whether plain HTTP redirects to HTTPS.
-- **Homepage**: Content-Security-Policy (including whether it still allows `unsafe-inline`/`unsafe-eval`), HSTS, framing protection, nosniff, Referrer-Policy, Permissions-Policy, Cross-Origin-Opener-Policy (which keeps a page opened from another site cut off from its opener), server version leaks, cookie flags (including `SameSite=None` set without `Secure`, which browsers silently drop), outdated jQuery, CMS generator versions and mixed content.
+- **Homepage**: Content-Security-Policy (whether it still allows `unsafe-inline`/`unsafe-eval`, and whether a script-controlling policy is missing `base-uri` or `object-src`, both of which can be used to slip past it), HSTS, framing protection, nosniff, Referrer-Policy, Permissions-Policy, Cross-Origin-Opener-Policy (which keeps a page opened from another site cut off from its opener), server version leaks, cookie flags (including `SameSite=None` set without `Secure`, which browsers silently drop), outdated jQuery, CMS generator versions and mixed content.
 - **Email**: SPF and DMARC TXT records.
 - **Contact**: `/.well-known/security.txt`.
 
